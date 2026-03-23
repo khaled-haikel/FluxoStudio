@@ -60,7 +60,15 @@ const Create = ({ onTaskCreated }) => {
   };
 
   return (
-    <section className={`composer-section glass-panel ${isFocused ? 'composer-active' : ''}`}>
+    <section
+      className={`composer-section glass-panel ${isFocused ? 'composer-active' : ''}`}
+      onBlur={(e) => {
+        // Só recolhe se o foco saiu completamente do componente e não há título
+        if (!e.currentTarget.contains(e.relatedTarget) && !formValues.title) {
+          setIsFocused(false);
+        }
+      }}
+    >
       <form className="task-composer" onSubmit={handleSubmit}>
 
         {/* Top area: Title + Description */}
@@ -76,7 +84,6 @@ const Create = ({ onTaskCreated }) => {
               value={formValues.title}
               onChange={handleChange}
               onFocus={() => setIsFocused(true)}
-              onBlur={() => !formValues.title && setIsFocused(false)}
               required
               autoComplete="off"
             />
