@@ -6,7 +6,7 @@
 
 ## 🔗 Links do Projeto
 - **Repositório GitHub**: [https://github.com/khaled-haikel/FluxoStudio](https://github.com/khaled-haikel/FluxoStudio)
-- **Quadro Kanban (GitHub Projects)**: `[Insira aqui o link do seu quadro Kanban]`
+- **Quadro Kanban (GitHub Projects)**: [https://github.com/users/khaled-haikel/projects/2/views/1](https://github.com/users/khaled-haikel/projects/2/views/1)
 
 ---
 
