@@ -4,6 +4,12 @@
 
 ---
 
+## 🔗 Links do Projeto
+- **Repositório GitHub**: [https://github.com/khaled-haikel/FluxoStudio](https://github.com/khaled-haikel/FluxoStudio)
+- **Quadro Kanban (GitHub Projects)**: `[Insira aqui o link do seu quadro Kanban]`
+
+---
+
 ## ✨ O que você pode fazer com o FluxoStudio
 
 - **Criar tarefas detalhadas** com título, descrição, prioridade, status e prazo — tudo num compositor expansível estilo editor moderno
