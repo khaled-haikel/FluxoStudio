@@ -13,9 +13,8 @@ import {
   MdEdit, MdDelete, MdSave, MdCancel, MdAccessTime,
   MdCheckCircle, MdPendingActions, MdListAlt, MdAssessment,
   MdErrorOutline, MdSearch, MdFilterList, MdSort, MdBarChart,
-  MdViewList, MdLabel,
+  MdViewList, MdLabel, MdViewWeek,
 } from 'react-icons/md';
-import { TbLayoutKanban } from 'react-icons/tb';
 
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
 
@@ -32,7 +31,7 @@ const CHART_OPTIONS_BASE = {
         font: { family: 'Outfit', size: 12, weight: '600' },
         padding: 16,
         usePointStyle: true,
-        pointStyleWidth: 8,
+        pointStyle: 'circle',
       },
     },
     tooltip: {
@@ -403,7 +402,7 @@ const Home = () => {
               onClick={() => setViewMode('kanban')}
               title="Visualização Kanban"
             >
-              <TbLayoutKanban size={16} /> KANBAN
+              <MdViewWeek size={16} /> KANBAN
             </button>
           </div>
         </div>
