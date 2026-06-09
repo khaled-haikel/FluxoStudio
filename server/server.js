@@ -127,7 +127,7 @@ app.get('/tasks/:id', (req, res) => {
 
 // POST /tasks — Criar nova tarefa
 app.post('/tasks', (req, res) => {
-  const { title, description, priority, status, dueDate } = req.body;
+  const { title, description, priority, status, dueDate, category } = req.body;
 
   if (!title || !title.trim()) {
     return res.status(400).json({ error: 'O título é obrigatório.' });
@@ -139,6 +139,7 @@ app.post('/tasks', (req, res) => {
     description: description ? description.trim() : '',
     priority: priority || 'Média',
     status: status || 'A Fazer',
+    category: category || null,
     dueDate: dueDate || null,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -160,7 +161,7 @@ app.put('/tasks/:id', (req, res) => {
     return res.status(404).json({ error: 'Tarefa não encontrada.' });
   }
 
-  const { title, description, priority, status, dueDate } = req.body;
+  const { title, description, priority, status, dueDate, category } = req.body;
 
   tasks[index] = {
     ...tasks[index],
@@ -168,6 +169,7 @@ app.put('/tasks/:id', (req, res) => {
     description: description !== undefined ? description.trim() : tasks[index].description,
     priority: priority || tasks[index].priority,
     status: status || tasks[index].status,
+    category: category !== undefined ? category : tasks[index].category,
     dueDate: dueDate !== undefined ? dueDate : tasks[index].dueDate,
     updatedAt: new Date().toISOString(),
   };
