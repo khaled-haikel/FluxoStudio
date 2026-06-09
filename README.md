@@ -12,12 +12,15 @@
 
 ## ✨ O que você pode fazer com o FluxoStudio
 
-- **Criar tarefas detalhadas** com título, descrição, prioridade, status e prazo — tudo num compositor expansível estilo editor moderno
-- **Monitorar em tempo real** quantas tarefas estão ativas, concluídas ou com prioridade urgente pelo painel de estatísticas
-- **Gerenciar visualmente** cada tarefa com edição inline, atualização de status e exclusão direta sem sair da tela
-- **Filtrar por urgência e status** para manter o foco no que importa
-- **Trabalhar com prazos claros**: chips de prazo alertam visualmente quando uma entrega está próxima ou atrasada
-- **Persistência real**: todos os dados são salvos no servidor e sobrevivem ao refresh da página
+- **Alternar Visualizações**: Escolha entre a tradicional **Visualização em Lista** ou o dinâmico **Quadro Kanban**
+- **Quadro Kanban Interativo (Drag & Drop)**: Organize fluxos arrastando e soltando tarefas de forma simples e rápida entre as colunas *A Fazer*, *Em Andamento* e *Concluído*
+- **Análise Visual & Dashboards (Chart.js)**: Painel de análises contendo gráfico de rosca para status das tarefas e gráfico de barras horizontais para distribuição por prioridades
+- **Modal de Detalhes Expandidos**: Clique em qualquer tarefa nas visualizações de Lista ou Kanban para abrir um modal completo contendo descrição detalhada, prazos, categorias e histórico
+- **Filtros e Busca Avançados**: Busque tarefas por texto e filtre dinamicamente por status, prioridade e categoria
+- **Ordenação Dinâmica**: Ordene facilmente as tarefas pelo prazo de entrega (mais próximo/distante) ou data de criação (mais recente/antigo)
+- **Categorização Inteligente**: Organize tarefas atribuindo categorias (*Trabalho*, *Estudo*, *Pessoal*, *Urgente*, *Ideia*) com badges visuais coloridos
+- **Criar tarefas detalhadas**: Use o compositor de tarefas com título, descrição, prioridade, status, categoria e prazo
+- **Persistência de Dados**: Backend robusto em Express com banco de dados em arquivo JSON, mantendo dados salvos e atualizados
 
 ---
 
@@ -47,7 +50,7 @@ O projeto segue uma arquitetura **cliente-servidor** com separação clara de re
 
 | Camada | Tecnologia |
 |---|---|
-| Frontend | React.js 18 |
+| Frontend | React.js 18 + [Chart.js](https://www.chartjs.org/) (`react-chartjs-2`) |
 | Backend | Node.js + Express |
 | Banco de Dados | JSON File Storage |
 | Estilo | Vanilla CSS com glassmorphism e variáveis CSS |
@@ -127,7 +130,9 @@ FluxoStudio/
 │       └── tasks.json     # Banco de dados JSON
 ├── src/
 │   ├── Create.js          # Compositor de nova tarefa
-│   ├── Home.js            # Tela principal com cards e dashboard
+│   ├── Home.js            # Tela principal com filtros, dashboard e listagem
+│   ├── KanbanBoard.js     # Quadro Kanban interativo com Drag & Drop
+│   ├── TaskDetailModal.js # Modal de visualização detalhada da tarefa
 │   ├── App.js             # Componente raiz
 │   ├── App.css            # Estilos dos componentes
 │   └── index.css          # Design system (tokens, cores, tipografia)
