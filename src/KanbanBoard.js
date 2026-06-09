@@ -10,7 +10,7 @@ const COLUMNS = [
   { status: 'Concluído',    cls: 'kanban-column-concluido', label: 'CONCLUÍDO' },
 ];
 
-const KanbanBoard = ({ tasks, setTasks, getDueDateInfo, onEdit, onDelete }) => {
+const KanbanBoard = ({ tasks, setTasks, getDueDateInfo, onEdit, onDelete, onCardClick }) => {
   const [draggedId, setDraggedId]     = useState(null);
   const [dragOverCol, setDragOverCol] = useState(null);
 
@@ -90,6 +90,8 @@ const KanbanBoard = ({ tasks, setTasks, getDueDateInfo, onEdit, onDelete }) => {
                 draggable
                 onDragStart={(e) => handleDragStart(e, task._id)}
                 onDragEnd={handleDragEnd}
+                onClick={() => onCardClick && onCardClick(task)}
+                title="Clique para ver detalhes"
               >
                 {task.category && (
                   <span className={`category-badge ${catCls}`} style={{ display: 'inline-block', marginBottom: '0.45rem' }}>
@@ -113,10 +115,10 @@ const KanbanBoard = ({ tasks, setTasks, getDueDateInfo, onEdit, onDelete }) => {
                     {task.priority.toUpperCase()}
                   </span>
                   <div className="kanban-card-actions">
-                    <button className="btn btn-outline" onClick={() => onEdit(task)} style={{ padding: '0.3rem', borderRadius: '6px' }}>
+                    <button className="btn btn-outline" onClick={(e) => { e.stopPropagation(); onEdit(task); }} style={{ padding: '0.3rem', borderRadius: '6px' }}>
                       <MdEdit size={13} />
                     </button>
-                    <button className="btn btn-danger" onClick={() => onDelete(task._id)} style={{ padding: '0.3rem', borderRadius: '6px', background: 'transparent' }}>
+                    <button className="btn btn-danger" onClick={(e) => { e.stopPropagation(); onDelete(task._id); }} style={{ padding: '0.3rem', borderRadius: '6px', background: 'transparent' }}>
                       <MdDelete size={13} />
                     </button>
                   </div>

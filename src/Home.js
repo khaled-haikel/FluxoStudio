@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import axios from 'axios';
 import Create from './Create';
 import KanbanBoard from './KanbanBoard';
+import TaskDetailModal from './TaskDetailModal';
 import './App.css';
 import {
   Chart as ChartJS, ArcElement, Tooltip, Legend,
@@ -56,10 +57,11 @@ const Home = () => {
   const [editValues, setEditValues]     = useState({
     title: '', description: '', priority: 'Média', status: 'A Fazer', dueDate: '', category: '',
   });
-  const [isLoading, setIsLoading]   = useState(false);
-  const [error, setError]           = useState('');
-  const [showCharts, setShowCharts] = useState(false);
-  const [viewMode, setViewMode]     = useState('list'); // 'list' | 'kanban'
+  const [isLoading, setIsLoading]     = useState(false);
+  const [error, setError]             = useState('');
+  const [showCharts, setShowCharts]   = useState(false);
+  const [viewMode, setViewMode]       = useState('list'); // 'list' | 'kanban'
+  const [selectedTask, setSelectedTask] = useState(null); // modal
 
   // ── Filters ──────────────────────────────────────────────────────────────
   const [filters, setFilters] = useState({
@@ -74,6 +76,13 @@ const Home = () => {
     if (f.priority) p.priority = f.priority;
     if (f.sort)     { p.sort = f.sort; p.order = f.order; }
     return p;
+  }, []);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') setSelectedTask(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   const fetchTasks = useCallback(async (f = filters) => {
@@ -423,6 +432,7 @@ const Home = () => {
           getDueDateInfo={getDueDateInfo}
           onEdit={startEdit}
           onDelete={deleteTask}
+          onCardClick={setSelectedTask}
         />
       )}
 
@@ -480,7 +490,7 @@ const Home = () => {
               ) : (
                 /* ── Task Card View ───────────────────────────────── */
                 <>
-                  <div className="task-card-main">
+                  <div className="task-card-main" onClick={() => setSelectedTask(task)} title="Clique para ver detalhes">
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
                       <span className="tech-id" style={{ margin: 0 }}>ID: {task._id.substring(0, 8).toUpperCase()}</span>
                       {task.category && (
@@ -513,6 +523,15 @@ const Home = () => {
             </article>
           ))}
         </section>
+      )}
+      {selectedTask && (
+        <TaskDetailModal
+          task={selectedTask}
+          onClose={() => setSelectedTask(null)}
+          onEdit={(task) => { setSelectedTask(null); startEdit(task); }}
+          onDelete={(id) => { setSelectedTask(null); deleteTask(id); }}
+          getDueDateInfo={getDueDateInfo}
+        />
       )}
     </main>
   );
